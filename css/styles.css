@@ -41,6 +41,10 @@ h6 {
   font-weight: revert;
 }
 
+.homeMoviesHeading {
+  font-size: 2rem;
+}
+
 /*      TWO-COLUMN LAYOUT       */
 .container {
   display: flex;
@@ -145,17 +149,19 @@ h6 {
 .sort-by {
   margin-top: 15px;
 }
-.sort-by p {
+.sort-by legend {
+  font-size: 1.125rem;
   margin-bottom: 0;
   display: inline-block;
   font-weight: 600;
 }
-.sort-by--options form {
+.sort-by--options fieldset {
   display: flex;
-  flex-flow: row nowrap;
+  flex-flow: row wrap;
+  justify-content: flex-start;
   gap: 15px;
 }
-.sort-by--options form label {
+.sort-by--options fieldset label {
   display: flex;
   flex-flow: row nowrap;
   gap: 5px;
@@ -191,13 +197,14 @@ form {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 30%, rgba(0, 0, 0, 0.1) 100%);
 }
 .wide-banner__slogan {
+  display: inline-block;
   position: relative;
   top: 1rem;
   left: 1rem;
   font-size: 1.5rem;
   font-weight: 600;
 }
-.wide-banner__slogan b {
+.wide-banner__slogan strong {
   color: #e53935;
 }
 
@@ -361,6 +368,10 @@ textarea:focus {
     font-weight: 600;
     margin-left: 10px;
   }
+  .sidebar .filters-form {
+    display: flex;
+    flex-direction: column;
+  }
   .sidebar details {
     user-select: none;
     border-bottom: 1px solid #808080;
@@ -398,15 +409,21 @@ textarea:focus {
     flex-flow: row nowrap;
     justify-content: end;
   }
-  .heading--promotions {
+  .sort-by--options fieldset {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    gap: 15px;
+  }
+  .sort-by .heading--promotions {
     padding-bottom: 15px;
   }
-  .content--promotions {
+  .sort-by .content--promotions {
     gap: 50px 20px;
   }
+  /* ------------ #Media: Desktop ------------ */
 }
-/* ------------ #Media: Desktop ------------ */
-@media (min-width: 1024px) {
+@media (min-width: 768px) and (min-width: 1024px) {
   .main-navbar {
     border-bottom: 1px solid #808080;
   }
@@ -488,26 +505,25 @@ textarea:focus {
     box-shadow: 0 0 5px 2px #fff;
   }
 }
-.about-container {
-  max-width: min(80%, 1200px);
-  margin: auto;
-  margin-top: 50px;
+@media (min-width: 768px) {
+  .about-container {
+    max-width: min(80%, 1200px);
+    margin: auto;
+    margin-top: 50px;
+  }
+  .wide-banner {
+    height: 95vh;
+    background-size: cover;
+    background-position: center;
+  }
+  .wide-banner__slogan {
+    font-size: 2.5rem;
+  }
+  .about-section__content img {
+    aspect-ratio: 3/2;
+    object-position: top center;
+  }
 }
-
-.wide-banner {
-  height: 95vh;
-  background-size: cover;
-  background-position: center;
-}
-.wide-banner__slogan {
-  font-size: 2.5rem;
-}
-
-.about-section__content img {
-  aspect-ratio: 3/2;
-  object-position: top center;
-}
-
 .footer_links-list {
   list-style: none;
   padding: 0;

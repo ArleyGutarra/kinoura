@@ -4,33 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Consulta cines por cadena, ciudad y rango de precios en Kinoura. Ordena por popularidad, precio o cercanía para elegir tu sala ideal.">
+    <meta name="keywords"
+        content="cines, salas de cine, buscar cines, cineplanet, cinemark, cinepolis, lima, trujillo, cuzco, precio entradas cine">
     <title>Kinoura | Cines</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- <link rel="stylesheet" href="./css/styles.css"> -->
 </head>
 
 <body>
     <header>
-        <nav class="main-navbar navbar navbar-expand-md bg-1" data-bs-theme="dark">
+        <nav class="main-navbar navbar navbar-expand-md bg-1" data-bs-theme="dark" aria-label="Navegación principal">
             <div class="container-fluid">
-                <!-- Main Heading: Kinoura -->
-                <a class="navbar-brand" href="../index.html"><img src="../assets/kinoura-logo-white.png"
-                        alt="Logo de Kinoura"></a>
+                <a class="navbar-brand" href="../index.html">
+                    <img src="../assets/kinoura-logo-white.png" alt="Logo de Kinoura">
+                </a>
 
-                <!-- Icono de Menu Hamburgesa-->
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarMain"
-                    aria-controls="navbarMain" aria-label="Toggle navigation">
+                    aria-controls="navbarMain" aria-label="Abrir menú de navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="offcanvas offcanvas-end bg-1" tabindex="-1" id="navbarMain"
                     aria-labelledby="navbarMainLabel">
                     <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="navbarMainLabel">Menú</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                        <h2 class="offcanvas-title fs-5" id="navbarMainLabel">Menú</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                            aria-label="Cerrar"></button>
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav me-auto mb-2 mb-md-0">
@@ -54,29 +57,34 @@
     </header>
 
     <main>
-        <section class="container">
+        <section class="container" aria-labelledby="cinesHeading">
             <div class="heading">
-                <h1 class="animate__animated animate__fadeInUp">Cines</h1>
-                <div class="sort-by"> <!-- configure this-->
-                    <p>Ordenar por:</p>
-                    <div class="sort-by--options">
-                        <form>
-                            <label><input type="radio" id="sort-rating" name="sort-by"
-                                    value="rating">Popularidad</label>
-                            <label><input type="radio" id="sort-price" name="sort-by" value="price">Precio</label>
-                            <label><input type="radio" id="sort-nearby" name="sort-by" value="nearby">Cercanía</label>
-                        </form>
-                    </div>
+                <h1 id="cinesHeading" class="animate__animated animate__fadeInUp">Cines</h1>
+                <div class="sort-by">
+                    <form class="sort-by--options">
+                        <fieldset>
+                            <legend>Ordenar por:</legend>
+                            <label for="sort-rating">
+                                <input type="radio" id="sort-rating" name="sort-by" value="rating">Popularidad
+                            </label>
+                            <label for="sort-price">
+                                <input type="radio" id="sort-price" name="sort-by" value="price">Precio
+                            </label>
+                            <label for="sort-nearby">
+                                <input type="radio" id="sort-nearby" name="sort-by" value="nearby">Cercanía
+                            </label>
+                        </fieldset>
+                    </form>
                 </div>
             </div>
 
-            <div class="sidebar">
-                <div class="sidebar">
-                    <div class="sidefilter-title">
-                        <span class="material-symbols-outlined">tune</span>
-                        <p>FILTROS:</p>
-                    </div>
+            <aside class="sidebar" aria-label="Filtros de cines">
+                <div class="sidefilter-title">
+                    <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                    <p>FILTROS:</p>
+                </div>
 
+                <form class="filters-form">
                     <details>
                         <summary>Cadena</summary>
                         <label><input type="checkbox" name="cinema-chain" value="cineplanet">Cineplanet</label>
@@ -93,77 +101,79 @@
 
                     <details>
                         <summary>Precio</summary>
-                        <label><input type="range" name="price" min="1" max="70"></label>
+                        <label for="cinemaPriceRange">
+                            <span class="visually-hidden">Rango de precio</span>
+                            <input id="cinemaPriceRange" type="range" name="price" min="1" max="70">
+                        </label>
                     </details>
-                </div>
+                </form>
+            </aside>
+
+            <div class="content" aria-label="Listado de cines">
+                <article class="my-card card--cinema">
+                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
+                    <h2>Cinema X</h2>
+                    <p>4.35 ★ | s/. 10 - 20</p>
+                    <p class="card--cinema__description">Lorem ipsum dolor sit amet, consectetur adipiscing
+                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
+                </article>
+
+                <article class="my-card card--cinema">
+                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
+                    <h2>Cinema X</h2>
+                    <p>4.35 ★ | s/. 10 - 20</p>
+                    <p class="card--cinema__description">Lorem ipsum dolor sit amet, consectetur adipiscing
+                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
+                </article>
+
+                <article class="my-card card--cinema">
+                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
+                    <h2>Cinema X</h2>
+                    <p>4.35 ★ | s/. 10 - 20</p>
+                    <p class="card--cinema__description">Lorem ipsum dolor sit amet, consectetur adipiscing
+                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
+                </article>
+
+                <article class="my-card card--cinema">
+                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
+                    <h2>Cinema X</h2>
+                    <p>4.35 ★ | s/. 10 - 20</p>
+                    <p class="card--cinema__description">Lorem ipsum dolor sit amet, consectetur adipiscing
+                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
+                </article>
+
+                <article class="my-card card--cinema">
+                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
+                    <h2>Cinema X</h2>
+                    <p>4.35 ★ | s/. 10 - 20</p>
+                    <p class="card--cinema__description">Lorem ipsum dolor sit amet, consectetur adipiscing
+                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
+                </article>
+
+                <article class="my-card card--cinema">
+                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
+                    <h2>Cinema X</h2>
+                    <p>4.35 ★ | s/. 10 - 20</p>
+                    <p class="card--cinema__description">Lorem ipsum dolor sit amet, consectetur adipiscing
+                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
+                </article>
             </div>
-
-            <div class="content"> <!-- here, below-->
-                <div class="my-card card--cinema">
-                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
-                    <h2>Cinema X</h2>
-                    <p>4.35 ★ | s/. 10 - 20</p>
-                    <p class="my-card card--cinema__description">Lorem ipsum dolor sit amet, consectetur
-                        adipiscing
-                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
-                </div>
-
-                <div class="my-card card--cinema">
-                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
-                    <h2>Cinema X</h2>
-                    <p>4.35 ★ | s/. 10 - 20</p>
-                    <p class="my-card card--cinema__description">Lorem ipsum dolor sit amet, consectetur
-                        adipiscing
-                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
-                </div>
-                <div class="my-card card--cinema">
-                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
-                    <h2>Cinema X</h2>
-                    <p>4.35 ★ | s/. 10 - 20</p>
-                    <p class="my-card card--cinema__description">Lorem ipsum dolor sit amet, consectetur
-                        adipiscing
-                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
-                </div>
-                <div class="my-card card--cinema">
-                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
-                    <h2>Cinema X</h2>
-                    <p>4.35 ★ | s/. 10 - 20</p>
-                    <p class="my-card card--cinema__description">Lorem ipsum dolor sit amet, consectetur
-                        adipiscing
-                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
-                </div>
-                <div class="my-card card--cinema">
-                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
-                    <h2>Cinema X</h2>
-                    <p>4.35 ★ | s/. 10 - 20</p>
-                    <p class="my-card card--cinema__description">Lorem ipsum dolor sit amet, consectetur
-                        adipiscing
-                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
-                </div>
-                <div class="my-card card--cinema">
-                    <img src="../assets/cinemas/cine-1.png" alt="Imagen del cine Cinema X">
-                    <h2>Cinema X</h2>
-                    <p>4.35 ★ | s/. 10 - 20</p>
-                    <p class="my-card card--cinema__description">Lorem ipsum dolor sit amet, consectetur
-                        adipiscing
-                        elit asdjoaijsdo asdajsdij aoisdjoaijs.</p>
-                </div>
-            </div>
-
         </section>
     </main>
+
     <footer>
-        <nav>
+        <nav aria-label="Enlaces legales e institucionales">
             <ul class="footer_links-list">
                 <li><a href="#">Términos y condiciones</a></li>
                 <li><a href="#">Trabaja con nosotros</a></li>
             </ul>
         </nav>
-        <p class="footer__copyright">Kinoura &copy Perú 2026. Todos los derechos reservados.</p>
+        <p class="footer__copyright">Kinoura &copy; Perú 2026. Todos los derechos reservados.</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
 
 </html>
