@@ -7,8 +7,16 @@
     background-color: $color-accent;
     text-transform: uppercase;
     font-weight: 500;
+    display: block;
+    width: 100px;
 
-    &:hover,
+    // transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+
     &:active {
         background-color: $color-primary;
     }

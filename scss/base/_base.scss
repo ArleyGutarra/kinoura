@@ -1,25 +1,8 @@
+@use 'sass:color';
 @use '../utilities/variables' as *;
 @use 'tipografia';
 
 /* ---------------- GLOBAL ----------------- */
-$spacing-xs: 5px;
-$spacing-sm: 10px;
-$spacing-md: 15px;
-$spacing-lg: 20px;
-$spacing-xl: 30px;
-$spacing-xxl: 50px;
-
-$radius-md: 15px;
-$radius-lg: 20px;
-
-$border-divider: 1px solid $color-divider;
-$border-accent: 3px solid $color-divider;
-
-$font-light: 300;
-$font-regular: 400;
-$font-medium: 500;
-$font-semibold: 600;
-
 $container-max-width: 1070px;
 $sidebar-width: 225px;
 
@@ -530,9 +513,10 @@ textarea {
         display: grid;
         height: 678px;
         list-style: none;
-        gap: $spacing-sm;
+        gap: $spacing-lg;
         padding: 0;
         margin: 0;
+        margin-top: $spacing-lg;
         grid-template-columns: 6fr 3fr 2fr 2fr;
         grid-template-rows: repeat(6, 1fr);
         grid-template-areas:
@@ -579,33 +563,43 @@ textarea {
             display: block;
         }
 
+        perspective: 800px;
+
         &__card {
             img {
                 border-radius: 0;
             }
+
+            transition: transform 0.3s ease,
+            box-shadow 0.2s ease;
+
+            &:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 5px 2px $color-highlight;
+            }
         }
     }
+}
 
-    .about-container {
-        max-width: min(80%, 1200px);
-        margin: auto;
-        margin-top: $spacing-xxl;
+.about-container {
+    max-width: min(80%, 1200px);
+    margin: auto;
+    margin-top: $spacing-xxl;
+}
+
+.wide-banner {
+    height: 95vh;
+    background-size: cover;
+    background-position: center;
+
+    &__slogan {
+        font-size: 2.5rem;
     }
+}
 
-    .wide-banner {
-        height: 95vh;
-        background-size: cover;
-        background-position: center;
-
-        &__slogan {
-            font-size: 2.5rem;
-        }
-    }
-
-    .about-section__content {
-        img {
-            aspect-ratio: 3 / 2;
-            object-position: top center;
-        }
+.about-section__content {
+    img {
+        aspect-ratio: 3 / 2;
+        object-position: top center;
     }
 }

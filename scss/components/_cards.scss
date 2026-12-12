@@ -75,6 +75,14 @@
             border-top-right-radius: 10px;
         }
     }
+
+    @media (min-width: $breakpoint-desktop) {
+        transition: transform 0.3s ease-in-out;
+
+        &:hover {
+            transform: scale(1.04);
+        }
+    }
 }
 
 
@@ -145,8 +153,10 @@
             border: none;
             aspect-ratio: 1/1;
             filter: grayscale(1) contrast(1.2);
+            transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
 
             &:hover {
+                transform: scale(1.02);
                 filter: grayscale(0) contrast(1.2);
             }
         }

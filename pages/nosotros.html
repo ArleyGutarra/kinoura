@@ -7,6 +7,7 @@
     <title>Kinoura | Sobre nosotros</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
     <!-- <link rel="stylesheet" href="./css/styles.css"> -->
 </head>
@@ -55,14 +56,15 @@
 
     <main>
         <h1 class="about-title">Nosotros</h1>
-        <div class="wide-banner">
-            <strong class="wide-banner__slogan">Menos tiempo buscando,<br>más tiempo <b>viviendo</b> el cine</strong>
+        <div class="wide-banner" data-aos="fade-up" data-aos-duration="1000">
+            <strong class="wide-banner__slogan">Menos tiempo
+                buscando,<br>más tiempo <b>viviendo</b> el cine</strong>
         </div>
 
         <section class="about-container">
             <section class="about-section">
-                <h2>Nuestra Historia</h2>
-                <div class="about-section__content">
+                <h2 data-aos="fade-up" data-aos-duration="1000">Nuestra Historia</h2>
+                <div class="about-section__content" data-aos="fade-up" data-aos-duration="1000">
                     <div class="about-section__text">
                         <p>Como amantes del cine, nos encanta descubrir nuevas experiencias y encontrar las mejores
                             opciones
@@ -86,8 +88,8 @@
 
 
             <section class="about-section">
-                <h2>Nuestra Misión</h2>
-                <div class="about-section__content">
+                <h2 data-aos="fade-up" data-aos-duration="1000">Nuestra Misión</h2>
+                <div class="about-section__content" data-aos="fade-up" data-aos-duration="1000">
                     <img src="../assets/about/mision-about.png" alt="">
                     <div class="about-section__text">
                         <p>Hacer que disfrutar del cine sea más fácil, desde el momento en que empiezas a buscar.</p>
@@ -103,9 +105,9 @@
 
 
             <section class="about-section about-section__team">
-                <h2>Nuestro Equipo</h2>
+                <h2 data-aos="fade-up" data-aos-duration="1000">Nuestro Equipo</h2>
 
-                <div class="about-section__content">
+                <div class="about-section__content" data-aos="fade-up" data-aos-duration="1000">
                     <div class="my-card card--team">
                         <!-- Agregamos este div para poder utilizar flex con las imágenes y el texto pero no lidiar con el <h2> (pero manteniéndolo dentro en la jerarquía)-->
                         <img src="../assets/about/team-arley-gutarra.png" alt="Foto del desarrollador Arley Gutarra">
@@ -171,6 +173,11 @@
         </nav>
         <p class="footer__copyright">Kinoura &copy Perú 2026. Todos los derechos reservados.</p>
     </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"

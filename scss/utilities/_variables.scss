@@ -10,13 +10,35 @@ $color-highlight: #fff;
 $font-primary: "Montserrat", sans-serif;
 $color-font: #fff;
 
+// Font weights
+$font-light: 300;
+$font-regular: 400;
+$font-medium: 500;
+$font-semibold: 600;
+
 // Breakpoints
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
+// Spacing
+$spacing-xs: 5px;
+$spacing-sm: 10px;
+$spacing-md: 15px;
+$spacing-lg: 20px;
+$spacing-xl: 30px;
+$spacing-xxl: 50px;
+
+// Radius
+$radius-sm: 10px;
+$radius-md: 15px;
+$radius-lg: 20px;
+
+// Borders
+$border-divider: 1px solid $color-divider;
+$border-accent: 3px solid $color-divider;
+
 // Gradients
 $overlay-gradient: linear-gradient(to bottom,
-            rgb(0 0 0 / 0.50) 0%,
-            rgb(0 0 0 / 0.20) 30%,
-            rgb(0 0 0 / 0.10) 100%);
-
+        rgb(0 0 0 / 0.50) 0%,
+        rgb(0 0 0 / 0.20) 30%,
+        rgb(0 0 0 / 0.10) 100%);

@@ -429,9 +429,10 @@ textarea:focus {
     display: grid;
     height: 678px;
     list-style: none;
-    gap: 10px;
+    gap: 20px;
     padding: 0;
     margin: 0;
+    margin-top: 20px;
     grid-template-columns: 6fr 3fr 2fr 2fr;
     grid-template-rows: repeat(6, 1fr);
     grid-template-areas: "xl m1 l  l" "xl m1 l  l" "xl m1 l  l" "xl m2 l  l" "xl m2 s1 s2" "xl m2 s1 s2";
@@ -464,27 +465,40 @@ textarea:focus {
     object-fit: cover;
     display: block;
   }
+  .movies-preview {
+    perspective: 800px;
+  }
   .movies-preview__card img {
     border-radius: 0;
   }
-  .about-container {
-    max-width: min(80%, 1200px);
-    margin: auto;
-    margin-top: 50px;
+  .movies-preview__card {
+    transition: transform 0.3s ease, box-shadow 0.2s ease;
   }
-  .wide-banner {
-    height: 95vh;
-    background-size: cover;
-    background-position: center;
-  }
-  .wide-banner__slogan {
-    font-size: 2.5rem;
-  }
-  .about-section__content img {
-    aspect-ratio: 3/2;
-    object-position: top center;
+  .movies-preview__card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 5px 2px #fff;
   }
 }
+.about-container {
+  max-width: min(80%, 1200px);
+  margin: auto;
+  margin-top: 50px;
+}
+
+.wide-banner {
+  height: 95vh;
+  background-size: cover;
+  background-position: center;
+}
+.wide-banner__slogan {
+  font-size: 2.5rem;
+}
+
+.about-section__content img {
+  aspect-ratio: 3/2;
+  object-position: top center;
+}
+
 nav.main-navbar {
   background-color: #101000;
   padding: 0 12px;
@@ -622,8 +636,14 @@ footer {
   background-color: #e53935;
   text-transform: uppercase;
   font-weight: 500;
+  display: block;
+  width: 100px;
+  transition: transform 0.3s ease;
 }
-.btn-solid:hover, .btn-solid:active {
+.btn-solid:hover {
+  transform: scale(1.1);
+}
+.btn-solid:active {
   background-color: #7f211e;
 }
 
@@ -702,6 +722,14 @@ footer {
     border-top-right-radius: 10px;
   }
 }
+@media (min-width: 1024px) {
+  .card--movie {
+    transition: transform 0.3s ease-in-out;
+  }
+  .card--movie:hover {
+    transform: scale(1.04);
+  }
+}
 
 .card--movie .movie-info {
   padding: 0 20px;
@@ -768,8 +796,10 @@ footer {
     border: none;
     aspect-ratio: 1/1;
     filter: grayscale(1) contrast(1.2);
+    transition: filter 0.3s ease-in-out, transform 0.3s ease-in-out;
   }
   .card--team img:hover {
+    transform: scale(1.02);
     filter: grayscale(0) contrast(1.2);
   }
 }
