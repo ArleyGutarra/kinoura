@@ -1,3 +1,5 @@
+@use '../utilities/extends' as *;
+@use '../utilities/mixins' as *;
 @use '../utilities/variables' as *;
 
 nav.main-navbar {
@@ -5,7 +7,7 @@ nav.main-navbar {
     padding: 0 12px;
 
     @media (min-width: $breakpoint-desktop) {
-        border-bottom: $color-divider solid 1px;
+        @include border(bottom);
     }
 }
 
@@ -49,7 +51,7 @@ nav.main-navbar {
 }
 
 .main-navbar .offcanvas .offcanvas-header {
-    border-bottom: 1px solid $color-divider;
+    @extend %divider-bottom;
 }
 
 .main-navbar .offcanvas .btn-close {
@@ -74,8 +76,7 @@ nav.main-navbar.navbar.navbar-expand-md.bg-1 {
 }
 
 .offcanvas-title {
-    font-size: 1rem;
-    font-weight: 500;
+    @include type(1rem, $font-medium);
 }
 
 .active {
@@ -100,19 +101,16 @@ nav.main-navbar.navbar.navbar-expand-md.bg-1 {
     }
 
     .desktop-menu ul {
-        display: flex;
-        flex-flow: row nowrap;
-        gap: 10px;
+        @include flex($gap: $spacing-sm);
     }
 
     .desktop-menu a {
-        font-size: 1.2rem;
+        @include type(1.2rem, $font-regular);
         color: darken($color-font, 14%);
-        font-weight: 400;
     }
 
     .page-selected a {
-        font-weight: 600;
+        font-weight: $font-semibold;
         color: $color-font;
     }
 }

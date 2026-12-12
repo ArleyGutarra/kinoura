@@ -1,3 +1,4 @@
+@use '../utilities/extends' as *;
 @use '../utilities/variables' as *;
 
 footer {
@@ -8,8 +9,7 @@ footer {
 }
 
 .footer_links-list {
-    list-style: none;
-    padding: 0;
+    @extend %list-reset;
 }
 
 .footer_links-list a {

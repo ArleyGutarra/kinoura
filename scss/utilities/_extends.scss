@@ -1,0 +1,13 @@
+@use 'variables' as *;
+
+/// Reinicia listas: sin viñetas, sin padding y sin margen.
+%list-reset {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/// Línea divisoria inferior estándar del proyecto.
+%divider-bottom {
+    border-bottom: $border-divider;
+}

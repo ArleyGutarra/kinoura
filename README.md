@@ -60,7 +60,7 @@ Comportamiento responsive destacado:
 | Capa                 | Tecnología                        | Uso                                                                                      |
 | -------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
 | Estructura           | HTML5                             | Lenguaje de marcado de las cinco páginas, con atributos semánticos y de accesibilidad.   |
-| Estilos              | **Sass / SCSS** → CSS             | Código fuente en `scss/`, salida compilada en `css/styles.css` (+ `css/styles.css.map`). |
+| Estilos              | **Sass / SCSS** → CSS             | Código fuente en `scss/`, salida compilada en `css/styles.css` (+ `css/styles.css.map`).   |
 | UI base              | Bootstrap 5.3.3 (CDN de jsDelivr) | Navbar, *offcanvas*, carrusel, grillas utilitarias, formularios y clases de espaciado.   |
 | Tipografía e iconos  | Google Fonts                      | Montserrat (variable 100–900) y Material Symbols Outlined.                               |
 | Comportamiento       | Bootstrap Bundle JS (CDN)         | Habilita el carrusel automático y el menú lateral sin JavaScript propio.                 |
@@ -94,10 +94,11 @@ kinoura/
 │   │   └── _cards.scss        # Variantes de tarjetas: cine, película, promoción y equipo
 │   └── utilities/
 │       ├── _variables.scss    # Colores, fuentes, breakpoints y degradado
-│       └── _mixins.scss       # Archivo reservado para futuros mixins (vacío)
+│       ├── _mixins.scss       # Mixins: flex, media-cover, border y type
+│       └── _extends.scss      # Placeholders: %list-reset y %divider-bottom
 ├── css/
-│   ├── styles.css             # CSS generado (no editar a mano)
-│   └── styles.css.map         # Source map para las DevTools del navegador
+│   ├── styles.css               # CSS generado (no editar a mano)
+│   └── styles.css.map           # Source map para las DevTools del navegador
 ├── assets/
 │   ├── kinoura-logo-white.svg / .png
 │   ├── kinoura-logo-black.svg
@@ -141,7 +142,7 @@ De ahí se genera `css/styles.css`, que es el único archivo enlazado por los HT
 
 | Capa          | Responsabilidad                                                                                                                                                                                                                                                                                                       |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `utilities/`  | Tokens compartidos. `_variables.scss` define `$color-background`, `$color-surface`, `$color-divider`, `$color-primary`, `$color-accent`, `$color-highlight`, `$color-font`, `$font-primary`, `$breakpoint-tablet`, `$breakpoint-desktop` y `$overlay-gradient`. Se consume con `@use '../utilities/variables' as *;`. |
+| `utilities/`  | Tokens y abstracciones compartidas. `_variables.scss` define `$color-background`, `$color-surface`, `$color-divider`, `$color-primary`, `$color-accent`, `$color-highlight`, `$color-font`, `$font-primary`, `$breakpoint-tablet`, `$breakpoint-desktop` y `$overlay-gradient`. `_mixins.scss` agrupa `flex`, `media-cover`, `border` y `type`; `_extends.scss` define los placeholders `%list-reset` y `%divider-bottom`. Se consumen con `@use '../utilities/variables' as *;`, `@use '../utilities/mixins' as *;` y `@use '../utilities/extends' as *;`. |
 | `base/`       | Reset global (`*`, `body`, encabezados), carga de fuentes e iconos, espaciados, radios y pesos de fuente, además de las secciones de inicio, cines y nosotros con sus *media queries*.                                                                                                                                |
 | `layout/`     | Estructura «de armazón»: navegación (incluida la personalización de variables de Bootstrap `--bs-offcanvas-*`), pie de página y el archivo vacío de header.                                                                                                                                                           |
 | `components/` | Piezas reutilizables con modificadores BEM: `.btn-solid`, `.my-card`, `.card--cinema`, `.card--movie`, `.card--promotion`, `.card--team`, etc.                                                                                                                                                                        |
@@ -151,12 +152,62 @@ De ahí se genera `css/styles.css`, que es el único archivo enlazado por los HT
 
 - **Anidamiento** para agrupar selectores relacionados, p. ej. `.movies-preview { &__card { img { ... } } }`, manteniendo el contexto visual cerca de cada elemento.
 - **Nomenclatura tipo BEM** con bloque, elemento y modificador (`movies-tabs__tab--selected`, `carousel__image--mobile`, `card--movie`, `about-container--contact-us`) para evitar colisiones con Bootstrap.
-- **Variables centralizadas** para colores, tipografía, breakpoints y gradientes. Los tokens de espaciado/radio (`$spacing-xs` … `$spacing-xxl`, `$radius-md`, `$radius-lg`) viven en `_base.scss` por ser de uso interno de esa capa.
+- **Variables centralizadas** para colores, tipografía, breakpoints y gradientes. Los tokens de espaciado/radio (`$spacing-xs` … `$spacing-xxl`, `$radius-md`, `$radius-lg`) viven en `_variables.scss` para compartirlos entre capas.
 - **Funciones de Sass** como `darken()` para estados de iconos y enlaces, en lugar de colores hardcodeados.
+- **Mixins reutilizables** (`scss/utilities/_mixins.scss`) para patrones parametrizables:
+  - `flex($direction, $wrap, $justify, $align, $gap)`: agrupa `display: flex`, `flex-flow`, alineaciones y `gap`.
+  - `media-cover($width, $height, $fit, $position, $display)`: rellena imágenes o videos con `object-fit` y `object-position`.
+  - `border($side, $width, $style, $color)`: genera un borde completo o de un solo lado; por defecto usa `$color-divider`.
+  - `type($size, $weight, $line-height)`: reúne tamaño, peso y altura de línea.
+- **Placeholders con `@extend`** (`scss/utilities/_extends.scss`): `%list-reset` para listas sin viñetas, padding ni margen, y `%divider-bottom` para el borde inferior estándar. Los placeholders no generan CSS si no se extienden.
 - **Media queries `min-width`** con las variables de breakpoints: móvil es la base y las reglas se añaden progresivamente en tablet (`768px`) y escritorio (`1024px`).
 - **CSS Grid + `grid-template-areas`** en el layout de dos columnas y en el mosaico de pósters; Flexbox para barras, tarjetas y alineaciones simples.
 
-> Nota: `_header.scss` existe solo como marcador de posición porque el `<header>` de las páginas únicamente contiene el `<nav>`, cuyos estilos están en `_nav.scss`. `_mixins.scss` aún no contiene mixins; está preparado para futuras abstracciones (por ejemplo, atajos de *media queries* o estados de foco).
+> Nota: `_header.scss` existe solo como marcador de posición porque el `<header>` de las páginas únicamente contiene el `<nav>`, cuyos estilos están en `_nav.scss`. Los placeholders de `_extends.scss` no se pueden extender desde dentro de una `@media` (Sass no lo permite), así que en esos casos se usa el mixin `border()`.
+
+### 5.4 Mixins y extends en la práctica
+
+Cada parcial importa solo las utilidades que necesita:
+
+```scss
+@use '../utilities/mixins' as *;
+@use '../utilities/extends' as *;
+```
+
+Ejemplos tomados del proyecto:
+
+```scss
+.movies-tabs {
+    @include flex($wrap: wrap, $gap: clamp(7px, $spacing-sm, 12px));
+
+    &__tab {
+        @include type(1rem, $font-regular);
+        @include border(bottom, 3px, solid, transparent);
+    }
+}
+
+.content {
+    @include flex($wrap: wrap, $justify: space-evenly);
+    @include border(left);
+}
+
+.footer_links-list {
+    @extend %list-reset;
+}
+
+.main-navbar .offcanvas .offcanvas-header {
+    @extend %divider-bottom;
+}
+```
+
+| Utilidad          | Tipo        | Uso principal                                                                 |
+| ----------------- | ----------- | ----------------------------------------------------------------------------- |
+| `flex()`          | mixin       | Contenedores, tarjetas, tabs, sidebar y alineaciones de formularios.          |
+| `media-cover()`   | mixin       | Carrusel, pósters, imágenes de tarjetas y secciones de «Nosotros».            |
+| `border()`        | mixin       | Encabezados, sidebar, tabs, tarjetas y carrusel.                              |
+| `type()`          | mixin       | Títulos de tarjetas, eslóganes, tabs y textos de películas.                   |
+| `%list-reset`     | placeholder | Lista de enlaces del footer.                                                   |
+| `%divider-bottom` | placeholder | Cabecera del menú *offcanvas* de navegación.                                  |
 
 ---
 

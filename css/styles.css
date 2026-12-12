@@ -6,10 +6,10 @@
 /* material icons - config*/
 .material-symbols-outlined {
   font-family: "Material Symbols Outlined";
+  font-size: 1.7rem;
   font-weight: normal;
   font-style: normal;
   font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 60;
-  font-size: 1.7rem;
   color: #cccccc;
 }
 
@@ -51,14 +51,14 @@ h6 {
 .content {
   display: flex;
   flex-flow: column nowrap;
-  padding-top: 30px;
   gap: 50px;
+  padding-top: 30px;
 }
 
 /* Filters */
 .sidefilter-title {
   display: flex;
-  flex-direction: row;
+  flex-flow: row nowrap;
   align-items: center;
   padding: 15px 0 5px;
   font-weight: 500;
@@ -120,8 +120,7 @@ h6 {
   padding: 10px 0;
 }
 .movies-tabs__tab:active, .movies-tabs__tab:hover {
-  border-color: transparent;
-  border-bottom-color: #808080;
+  border-bottom: 3px solid #808080;
 }
 .movies-tabs__tab-selected {
   font-weight: 550;
@@ -153,10 +152,12 @@ h6 {
 }
 .sort-by--options form {
   display: flex;
+  flex-flow: row nowrap;
   gap: 15px;
 }
 .sort-by--options form label {
   display: flex;
+  flex-flow: row nowrap;
   gap: 5px;
 }
 
@@ -212,6 +213,7 @@ form {
 }
 .about-container--contact-us .about-section {
   display: flex;
+  flex-flow: column nowrap;
   align-items: center;
   padding: 1rem 0;
 }
@@ -234,7 +236,9 @@ form {
 }
 .about-section img {
   width: 100%;
+  height: auto;
   object-fit: contain;
+  object-position: center;
   margin-top: 1rem;
 }
 .about-section:nth-child(2) img {
@@ -303,12 +307,15 @@ textarea:focus {
   }
   .about-section__content {
     display: flex;
+    flex-flow: row nowrap;
     gap: 1.5rem;
     text-align: justify;
   }
   .about-section__content img {
     width: max(40%, 300px);
+    height: auto;
     object-fit: cover;
+    object-position: center;
     margin: 0;
     border: 1px solid #808080;
   }
@@ -377,8 +384,8 @@ textarea:focus {
     display: flex;
     flex-flow: row wrap;
     justify-content: space-evenly;
-    padding: 30px 10px 30px;
     gap: 30px 10px;
+    padding: 30px 10px 30px;
     border-left: 1px solid #808080;
   }
   .sort-by {
@@ -388,6 +395,7 @@ textarea:focus {
   }
   .sort-by--options {
     display: flex;
+    flex-flow: row nowrap;
     justify-content: end;
   }
   .heading--promotions {
@@ -463,6 +471,7 @@ textarea:focus {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
   }
   .movies-preview {
@@ -499,13 +508,23 @@ textarea:focus {
   object-position: top center;
 }
 
+.footer_links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.main-navbar .offcanvas .offcanvas-header {
+  border-bottom: 1px solid #808080;
+}
+
 nav.main-navbar {
   background-color: #101000;
   padding: 0 12px;
 }
 @media (min-width: 1024px) {
   nav.main-navbar {
-    border-bottom: #808080 solid 1px;
+    border-bottom: 1px solid #808080;
   }
 }
 
@@ -543,10 +562,6 @@ nav.main-navbar {
   --bs-offcanvas-color: $color-highlight;
   background-color: #101000;
   color: #fff;
-}
-
-.main-navbar .offcanvas .offcanvas-header {
-  border-bottom: 1px solid #808080;
 }
 
 .main-navbar .offcanvas .btn-close {
@@ -598,8 +613,8 @@ nav.main-navbar.navbar.navbar-expand-md.bg-1 {
   }
   .desktop-menu a {
     font-size: 1.2rem;
-    color: rgb(86%, 86%, 86%);
     font-weight: 400;
+    color: rgb(86%, 86%, 86%);
   }
   .page-selected a {
     font-weight: 600;
@@ -611,11 +626,6 @@ footer {
   color: #fff;
   padding: 30px 30px 20px;
   margin-top: 10vh;
-}
-
-.footer_links-list {
-  list-style: none;
-  padding: 0;
 }
 
 .footer_links-list a {
@@ -717,6 +727,7 @@ footer {
     width: 100%;
     height: 320px;
     object-fit: cover;
+    object-position: top center;
     margin-bottom: 0;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
@@ -779,7 +790,7 @@ footer {
   width: min(100%, 290px);
   margin-top: 0;
   filter: grayscale(0) contrast(1.2);
-  border-left: #7f211e solid 10px;
+  border-left: 10px solid #7f211e;
 }
 @media (min-width: 768px) {
   .card--team img {
@@ -788,7 +799,7 @@ footer {
     aspect-ratio: 1/1;
     margin-top: 0;
     border: none;
-    border-left: #7f211e solid 10px;
+    border-left: 10px solid #7f211e;
   }
 }
 @media (min-width: 1024px) {

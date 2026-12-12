@@ -1,0 +1,54 @@
+@use 'variables' as *;
+
+/// Atajo para layouts flexibles.
+/// @param {String} $direction
+/// @param {String} $wrap
+/// @param {String} $justify
+/// @param {String} $align
+/// @param {String} $gap
+@mixin flex($direction: row, $wrap: nowrap, $justify: null, $align: null, $gap: null) {
+    display: flex;
+    flex-flow: $direction $wrap;
+    justify-content: $justify;
+    align-items: $align;
+    gap: $gap;
+}
+
+/// Rellena un elemento multimedia (imagen o video) dentro de su contenedor.
+/// @param {Number|String} $width
+/// @param {Number|String} $height
+/// @param {String} $fit - Valor de `object-fit` (cover | contain | fill...).
+/// @param {String} $position
+/// @param {String|null} $display
+@mixin media-cover($width: 100%, $height: 100%, $fit: cover, $position: center, $display: null) {
+    width: $width;
+    height: $height;
+    object-fit: $fit;
+    object-position: $position;
+    display: $display;
+}
+
+/// Genera un borde completo o de un solo lado.
+/// @param {String|null} $side
+/// @param {Number} $width
+/// @param {String} $style
+/// @param {Color} $color
+@mixin border($side: null, $width: 1px, $style: solid, $color: $color-divider) {
+    @if $side {
+        border-#{$side}: $width $style $color;
+    }
+
+    @else {
+        border: $width $style $color;
+    }
+}
+
+/// Define tamaño, peso y altura de línea de una tipografía.
+/// @param {Number|String} $size
+/// @param {Number|String|null} $weight
+/// @param {Number|String|null} $line-height
+@mixin type($size, $weight: null, $line-height: null) {
+    font-size: $size;
+    font-weight: $weight;
+    line-height: $line-height;
+}

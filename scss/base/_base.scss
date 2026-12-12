@@ -1,4 +1,5 @@
 @use 'sass:color';
+@use '../utilities/mixins' as *;
 @use '../utilities/variables' as *;
 @use 'tipografia';
 
@@ -35,23 +36,18 @@ h6 {
 
 /*      TWO-COLUMN LAYOUT       */
 .container {
-    display: flex;
-    flex-flow: column nowrap;
+    @include flex(column);
     padding: 0 $spacing-lg;
 }
 
 .content {
-    display: flex;
-    flex-flow: column nowrap;
+    @include flex(column, $gap: $spacing-xxl);
     padding-top: $spacing-xl;
-    gap: $spacing-xxl;
 }
 
 /* Filters */
 .sidefilter-title {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+    @include flex($align: center);
     padding: $spacing-md 0 $spacing-xs;
     font-weight: $font-medium;
 
@@ -78,10 +74,7 @@ h6 {
 
     &-item {
         img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 0 50%;
+            @include media-cover($position: 0 50%);
         }
     }
 
@@ -107,9 +100,7 @@ h6 {
 }
 
 .movies-tabs {
-    display: flex;
-    flex-flow: row wrap;
-    gap: clamp(7px, $spacing-sm, 12px);
+    @include flex($wrap: wrap, $gap: clamp(7px, $spacing-sm, 12px));
 
     &__tab {
         box-sizing: border-box;
@@ -117,21 +108,19 @@ h6 {
         background: inherit;
         font-family: inherit;
         color: $color-font;
-        font-size: 1rem;
-        font-weight: $font-regular;
+        @include type(1rem, $font-regular);
         border: transparent;
-        border-bottom: 3px solid transparent;
+        @include border(bottom, 3px, solid, transparent);
         padding: $spacing-sm 0;
 
         &:active,
         &:hover {
-            border-color: transparent;
-            border-bottom-color: $color-divider;
+            @include border(bottom, 3px, solid, $color-divider);
         }
 
         &-selected {
             font-weight: 550;
-            border-bottom: 3px solid $color-font;
+            @include border(bottom, 3px, solid, $color-font);
         }
     }
 }
@@ -165,12 +154,10 @@ h6 {
 
     &--options {
         form {
-            display: flex;
-            gap: $spacing-md;
+            @include flex($gap: $spacing-md);
 
             label {
-                display: flex;
-                gap: $spacing-xs;
+                @include flex($gap: $spacing-xs);
             }
         }
     }
@@ -210,8 +197,7 @@ form {
         position: relative;
         top: 1rem;
         left: 1rem;
-        font-size: 1.5rem;
-        font-weight: $font-semibold;
+        @include type(1.5rem, $font-semibold);
 
         b {
             color: $color-accent;
@@ -231,8 +217,7 @@ form {
         background-color: darken($color-highlight, 82%);
 
         .about-section {
-            display: flex;
-            align-items: center;
+            @include flex($direction: column, $align: center);
             padding: 1rem 0;
         }
 
@@ -245,8 +230,7 @@ form {
 }
 
 .about-section {
-    display: flex;
-    flex-flow: column nowrap;
+    @include flex(column);
     margin-bottom: $spacing-lg;
 
     &__text {
@@ -258,8 +242,7 @@ form {
     }
 
     img {
-        width: 100%;
-        object-fit: contain;
+        @include media-cover($height: auto, $fit: contain);
         margin-top: 1rem;
     }
 
@@ -279,8 +262,7 @@ form {
 .contact-us {
     &--heading {
         text-align: center;
-        font-size: 1.3rem;
-        font-weight: $font-medium;
+        @include type(1.3rem, $font-medium);
     }
 
     &__form {
@@ -336,7 +318,7 @@ textarea {
 
     .movies-tabs {
         &__tab {
-            font-size: 1.125rem;
+            @include type(1.125rem);
             margin: $spacing-sm $spacing-xs;
         }
     }
@@ -346,20 +328,18 @@ textarea {
     }
 
     .wide-banner__slogan {
-        font-size: 2rem;
+        @include type(2rem);
     }
 
     .about-section {
         &__content {
-            display: flex;
-            gap: 1.5rem;
+            @include flex($gap: 1.5rem);
             text-align: justify;
 
             img {
-                width: max(40%, 300px);
-                object-fit: cover;
+                @include media-cover($width: max(40%, 300px), $height: auto, $fit: cover);
                 margin: 0;
-                border: $border-divider;
+                @include border;
             }
         }
 
@@ -371,9 +351,7 @@ textarea {
 
         &__team {
             .about-section__content {
-                display: flex;
-                flex-flow: row wrap;
-                justify-content: space-around;
+                @include flex($wrap: wrap, $justify: space-around);
                 margin-top: 0.5rem;
             }
         }
@@ -397,7 +375,7 @@ textarea {
 
     .heading {
         grid-area: heading;
-        border-bottom: $border-divider;
+        @include border(bottom);
 
         h1 {
             font-size: 3rem;
@@ -415,14 +393,13 @@ textarea {
         padding-right: $spacing-lg;
 
         p {
-            font-size: 1.2rem;
-            font-weight: $font-semibold;
+            @include type(1.2rem, $font-semibold);
             margin-left: $spacing-sm;
         }
 
         details {
             user-select: none;
-            border-bottom: $border-divider;
+            @include border(bottom);
             padding: $spacing-xs 0;
             font-weight: $font-light;
 
@@ -445,12 +422,9 @@ textarea {
 
     .content {
         grid-area: content;
-        display: flex;
-        flex-flow: row wrap;
-        justify-content: space-evenly;
+        @include flex($wrap: wrap, $justify: space-evenly, $gap: $spacing-xl $spacing-sm);
         padding: $spacing-xl $spacing-sm $spacing-xl;
-        gap: $spacing-xl $spacing-sm;
-        border-left: $border-divider;
+        @include border(left);
     }
 
     .sort-by {
@@ -459,8 +433,7 @@ textarea {
         padding: 0 0 $spacing-md 0;
 
         &--options {
-            display: flex;
-            justify-content: end;
+            @include flex($justify: end);
         }
     }
 
@@ -476,14 +449,14 @@ textarea {
 /* ------------ #Media: Desktop ------------ */
 @media (min-width: $breakpoint-desktop) {
     .main-navbar {
-        border-bottom: $border-divider;
+        @include border(bottom);
     }
 
     .carousel {
         width: min(90%, 1120px);
         height: 450px;
         margin: 2rem auto;
-        border: 1px solid $color-highlight;
+        @include border($color: $color-highlight);
         border-radius: $radius-lg;
         overflow: hidden;
 
@@ -494,10 +467,7 @@ textarea {
 
         &-item {
             img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center;
+                @include media-cover;
                 border: none;
                 border-radius: 0;
             }
@@ -557,10 +527,7 @@ textarea {
         }
 
         img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            @include media-cover($display: block);
         }
 
         perspective: 800px;
@@ -593,7 +560,7 @@ textarea {
     background-position: center;
 
     &__slogan {
-        font-size: 2.5rem;
+        @include type(2.5rem);
     }
 }
 
