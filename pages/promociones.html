@@ -4,33 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Página de promociones de Kinoura, donde encontrarás ofertas y descuentos especiales en entradas de cine, combos de dulcería y merchandising exclusivo.">
+    <meta name="keywords"
+        content="promociones, ofertas, descuentos, entradas de cine, combos de dulcería, merchandising, Kinoura">
     <title>Kinoura | Promociones</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- <link rel="stylesheet" href="./css/styles.css"> -->
 </head>
 
 <body>
     <header>
-        <nav class="main-navbar navbar navbar-expand-md bg-1" data-bs-theme="dark">
+        <nav class="main-navbar navbar navbar-expand-md bg-1" data-bs-theme="dark" aria-label="Navegación principal">
             <div class="container-fluid">
-                <!-- Main Heading: Kinoura -->
-                <a class="navbar-brand" href="../index.html"><img src="../assets/kinoura-logo-white.png"
-                        alt="Logo de Kinoura"></a>
+                <a class="navbar-brand" href="../index.html">
+                    <img src="../assets/kinoura-logo-white.png" alt="Logo de Kinoura">
+                </a>
 
-                <!-- Icono de Menu Hamburgesa-->
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarMain"
-                    aria-controls="navbarMain" aria-label="Toggle navigation">
+                    aria-controls="navbarMain" aria-label="Abrir menú de navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="offcanvas offcanvas-end bg-1" tabindex="-1" id="navbarMain"
                     aria-labelledby="navbarMainLabel">
                     <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="navbarMainLabel">Menú</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                        <h2 class="offcanvas-title fs-5" id="navbarMainLabel">Menú</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                            aria-label="Cerrar"></button>
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav me-auto mb-2 mb-md-0">
@@ -45,7 +48,6 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="./nosotros.html">Nosotros</a>
-                                <!-- Clase para seleccionar: active -->
                             </li>
                         </ul>
                     </div>
@@ -55,99 +57,96 @@
     </header>
 
     <main>
-        <section class="container">
+        <section class="container" aria-labelledby="promocionesHeading">
             <div class="heading heading--promotions">
-                <h1 class="animate__animated animate__fadeInUp">Promociones</h1>
+                <h1 id="promocionesHeading" class="animate__animated animate__fadeInUp">Promociones</h1>
             </div>
 
-            <div class="sidebar">
+            <aside class="sidebar" aria-label="Filtros de promociones">
                 <div class="sidefilter-title">
-                    <span class="material-symbols-outlined">tune</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">tune</span>
                     <p>FILTROS:</p>
                 </div>
 
-                <details>
-                    <summary>Cadena</summary>
-                    <label><input type="checkbox" name="cinema-chain" value="cineplanet">Cineplanet</label>
-                    <label><input type="checkbox" name="cinema-chain" value="cinemark">Cinemark</label>
-                    <label><input type="checkbox" name="cinema-chain" value="cinepolis">Cinepolis</label>
-                </details>
+                <form class="filters-form">
+                    <details>
+                        <summary>Cadena</summary>
+                        <label><input type="checkbox" name="cinema-chain" value="cineplanet">Cineplanet</label>
+                        <label><input type="checkbox" name="cinema-chain" value="cinemark">Cinemark</label>
+                        <label><input type="checkbox" name="cinema-chain" value="cinepolis">Cinepolis</label>
+                    </details>
 
-                <details>
-                    <summary>Categorias</summary>
-                    <label><input type="checkbox" name="category" value="movies">Peliculas</label>
-                    <label><input type="checkbox" name="category" value="food">Dulcería</label>
-                    <label><input type="checkbox" name="category" value="merchandising">Merch</label>
-                </details>
-            </div>
+                    <details>
+                        <summary>Categorías</summary>
+                        <label><input type="checkbox" name="category" value="movies">Películas</label>
+                        <label><input type="checkbox" name="category" value="food">Dulcería</label>
+                        <label><input type="checkbox" name="category" value="merchandising">Merch</label>
+                    </details>
+                </form>
+            </aside>
 
-            <div class="content content--promotions">
-                <!-- + CLASS two-column-layout__content--promotions-->
-                <div class="my-card card--promotion">
+            <div class="content content--promotions" aria-label="Listado de promociones">
+                <article class="my-card card--promotion">
                     <img src="../assets/promos/promo-palomera-madoka.jpg"
                         alt="Palomera hexagonal con temática de Madoka Mágica">
                     <h2>Palomera Madoka Mágica</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit asd jiajsio djaois djoi ajsdio ja
                         ajosid jaoisdj.</p>
-                </div>
+                </article>
 
-                <div class="my-card card--promotion">
-                    <img src="../assets/promos/promo-combo.png"
-                        alt="Combo de canchita grande con dos vasos de gaseosa">
+                <article class="my-card card--promotion">
+                    <img src="../assets/promos/promo-combo.png" alt="Combo de canchita grande con dos vasos de gaseosa">
                     <h2>Combo miércoles: 2 entradas 2D más 1 Combo Película Salado</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit asd jiajsio djaois djoi ajsdio ja
                         ajosid jaoisdj.</p>
-                </div>
+                </article>
 
-                <div class="my-card card--promotion">
-                    <img src="../assets/promos/promo-combo.png"
-                        alt="Combo de canchita grande con dos vasos de gaseosa">
+                <article class="my-card card--promotion">
+                    <img src="../assets/promos/promo-combo.png" alt="Combo de canchita grande con dos vasos de gaseosa">
                     <h2>Palomera Madoka Mágica</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit asd jiajsio djaois djoi ajsdio ja
                         ajosid jaoisdj.</p>
-                </div>
+                </article>
 
-                <div class="my-card card--promotion">
+                <article class="my-card card--promotion">
                     <img src="../assets/promos/promo-palomera-madoka.jpg"
                         alt="Palomera hexagonal con temática de Madoka Mágica">
                     <h2>Combo miércoles: 2 entradas 2D más 1 Combo Película Salado</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit asd jiajsio djaois djoi ajsdio ja
                         ajosid jaoisdj.</p>
-                </div>
+                </article>
 
-                <div class="my-card card--promotion">
+                <article class="my-card card--promotion">
                     <img src="../assets/promos/promo-palomera-madoka.jpg"
                         alt="Palomera hexagonal con temática de Madoka Mágica">
                     <h2>Palomera Madoka Mágica</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit asd jiajsio djaois djoi ajsdio ja
                         ajosid jaoisdj.</p>
-                </div>
+                </article>
 
-                <div class="my-card card--promotion">
-                    <img src="../assets/promos/promo-combo.png"
-                        alt="Combo de canchita grande con dos vasos de gaseosa">
+                <article class="my-card card--promotion">
+                    <img src="../assets/promos/promo-combo.png" alt="Combo de canchita grande con dos vasos de gaseosa">
                     <h2>Combo miércoles: 2 entradas 2D más 1 Combo Película Salado</h2>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit asd jiajsio djaois djoi ajsdio ja
                         ajosid jaoisdj.</p>
-                </div>
+                </article>
             </div>
-            </div>
-
         </section>
     </main>
 
     <footer>
-        <nav>
+        <nav aria-label="Enlaces legales e institucionales">
             <ul class="footer_links-list">
                 <li><a href="#">Términos y condiciones</a></li>
                 <li><a href="#">Trabaja con nosotros</a></li>
             </ul>
         </nav>
-        <p class="footer__copyright">Kinoura &copy Perú 2026. Todos los derechos reservados.</p>
+        <p class="footer__copyright">Kinoura &copy; Perú 2026. Todos los derechos reservados.</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
 
 </html>

@@ -4,33 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Conoce la historia, misión y equipo detrás de Kinoura: una plataforma creada para simplificar cómo eliges y disfrutas el cine.">
+    <meta name="keywords"
+        content="sobre kinoura, nosotros, mision kinoura, equipo kinoura, historia del proyecto, contacto kinoura">
     <title>Kinoura | Sobre nosotros</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    <link href=" https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/styles.css">
-    <!-- <link rel="stylesheet" href="./css/styles.css"> -->
 </head>
 
 <body>
     <header>
-        <nav class="main-navbar navbar navbar-expand-md bg-1" data-bs-theme="dark">
+        <nav class="main-navbar navbar navbar-expand-md bg-1" data-bs-theme="dark" aria-label="Navegación principal">
             <div class="container-fluid">
-                <!-- Main Heading: Kinoura -->
-                <a class="navbar-brand" href="../index.html"><img src="../assets/kinoura-logo-white.png"
-                        alt="Logo de Kinoura"></a>
+                <a class="navbar-brand" href="../index.html">
+                    <img src="../assets/kinoura-logo-white.png" alt="Logo de Kinoura">
+                </a>
 
-                <!-- Icono de Menu Hamburgesa-->
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarMain"
-                    aria-controls="navbarMain" aria-label="Toggle navigation">
+                    aria-controls="navbarMain" aria-label="Abrir menú de navegación">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="offcanvas offcanvas-end bg-1" tabindex="-1" id="navbarMain"
                     aria-labelledby="navbarMainLabel">
                     <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="navbarMainLabel">Menú</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                        <h2 class="offcanvas-title fs-5" id="navbarMainLabel">Menú</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                            aria-label="Cerrar"></button>
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav me-auto mb-2 mb-md-0">
@@ -45,7 +48,6 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link active" aria-current="page" href="#">Nosotros</a>
-                                <!-- Clase para seleccionar: active -->
                             </li>
                         </ul>
                     </div>
@@ -56,28 +58,25 @@
 
     <main>
         <h1 class="about-title">Nosotros</h1>
+
         <div class="wide-banner" data-aos="fade-up" data-aos-duration="1000">
-            <strong class="wide-banner__slogan">Menos tiempo
-                buscando,<br>más tiempo <b>viviendo</b> el cine</strong>
+            <p class="wide-banner__slogan">Menos tiempo buscando,<br>más tiempo <strong>viviendo</strong> el cine</p>
         </div>
 
-        <section class="about-container">
-            <section class="about-section">
-                <h2 data-aos="fade-up" data-aos-duration="1000">Nuestra Historia</h2>
+        <div class="about-container">
+            <section class="about-section" aria-labelledby="historiaHeading">
+                <h2 id="historiaHeading" data-aos="fade-up" data-aos-duration="1000">Nuestra Historia</h2>
                 <div class="about-section__content" data-aos="fade-up" data-aos-duration="1000">
                     <div class="about-section__text">
                         <p>Como amantes del cine, nos encanta descubrir nuevas experiencias y encontrar las mejores
-                            opciones
-                            al mejor precio. Sin embargo, cuando queríamos ver una película, el proceso de buscar
-                            funciones,
-                            comparar precios, revisar formatos y encontrar un buen lugar podía hacerse largo y tedioso.
-                            La
-                            información estaba repartida entre distintas plataformas, páginas y establecimientos. Al
-                            final,
-                            pasábamos más tiempo buscando que disfrutando. </p>
+                            opciones al mejor precio. Sin embargo, cuando queríamos ver una película, el proceso de
+                            buscar
+                            funciones, comparar precios, revisar formatos y encontrar un buen lugar podía hacerse largo
+                            y tedioso.
+                            La información estaba repartida entre distintas plataformas, páginas y establecimientos. Al
+                            final, pasábamos más tiempo buscando que disfrutando.</p>
                         <p>Por eso creamos Kinoura: un espacio que reúne todo lo relacionado con una salida al cine,
-                            para
-                            que encontrar, comparar y elegir sea mucho más sencillo.</p>
+                            para que encontrar, comparar y elegir sea mucho más sencillo.</p>
                         <p>Porque elegir qué ver debería ser parte de la diversión, no una tarea.</p>
                     </div>
 
@@ -86,17 +85,15 @@
                 </div>
             </section>
 
-
-            <section class="about-section">
-                <h2 data-aos="fade-up" data-aos-duration="1000">Nuestra Misión</h2>
+            <section class="about-section" aria-labelledby="misionHeading">
+                <h2 id="misionHeading" data-aos="fade-up" data-aos-duration="1000">Nuestra Misión</h2>
                 <div class="about-section__content" data-aos="fade-up" data-aos-duration="1000">
                     <img src="../assets/about/mision-about.png"
                         alt="Ilustración de la misión de Kinoura: reunir películas, cines y promociones en un solo lugar">
                     <div class="about-section__text">
                         <p>Hacer que disfrutar del cine sea más fácil, desde el momento en que empiezas a buscar.</p>
                         <p>En Kinoura reunimos en un solo lugar las opciones que forman parte de una experiencia de
-                            cine:
-                            películas, funciones, precios, formatos, dulcería, merchandising y mucho más.</p>
+                            cine: películas, funciones, precios, formatos, dulcería, merchandising y mucho más.</p>
                         <p>Queremos que puedas descubrir, comparar y elegir sin tener que saltar entre diferentes
                             plataformas.</p>
                         <p><strong>Menos tiempo buscando. Más tiempo disfrutando.</strong></p>
@@ -104,87 +101,86 @@
                 </div>
             </section>
 
-
-            <section class="about-section about-section__team">
-                <h2 data-aos="fade-up" data-aos-duration="1000">Nuestro Equipo</h2>
+            <section class="about-section about-section__team" aria-labelledby="equipoHeading">
+                <h2 id="equipoHeading" data-aos="fade-up" data-aos-duration="1000">Nuestro Equipo</h2>
 
                 <div class="about-section__content" data-aos="fade-up" data-aos-duration="1000">
-                    <div class="my-card card--team">
-                        <!-- Agregamos este div para poder utilizar flex con las imágenes y el texto pero no lidiar con el <h2> (pero manteniéndolo dentro en la jerarquía)-->
+                    <article class="my-card card--team">
                         <img src="../assets/about/team-arley-gutarra.png"
                             alt="Retrato de Arley Gutarra, fundador y responsable de desarrollo de Kinoura">
                         <h3>Arley Gutarra</h3>
                         <p class="highlight">Fundador / Desarrollo</p>
                         <p>Apasionado por el cine y la tecnología. Se encarga de convertir las ideas de Kinoura en una
                             experiencia sencilla y funcional.</p>
-                    </div>
+                    </article>
 
-                    <div class="my-card card--team">
+                    <article class="my-card card--team">
                         <img src="../assets/about/team-camila-espiritu.png"
                             alt="Retrato de Camila Espíritu, responsable de diseño y experiencia de Kinoura">
                         <h3>Camila Espíritu</h3>
                         <p class="highlight">Diseño y Experiencia</p>
                         <p>Amante del diseño y los detalles. Trabaja para que cada parte de Kinoura sea intuitiva,
-                            agradable
-                            y fácil de usar.</p>
-                    </div>
+                            agradable y fácil de usar.</p>
+                    </article>
 
-                    <div class="my-card card--team">
+                    <article class="my-card card--team">
                         <img src="../assets/about/team-valeria-torres.png"
                             alt="Retrato de Valeria Torres, responsable de contenido y operaciones de Kinoura">
                         <h3>Valeria Torres</h3>
                         <p class="highlight">Contenido y Operaciones</p>
                         <p>Curiosa por naturaleza y siempre buscando nuevas experiencias. Se encarga de organizar el
                             contenido y mantener Kinoura útil y actualizado.</p>
-                    </div>
+                    </article>
                 </div>
-
             </section>
-        </section>
+        </div>
 
-        <section class="about-container--contact-us" data-aos="fade-up" data-aos-duration="1000">
-            <section class="about-container  about-section">
+        <section class="about-container--contact-us" data-aos="fade-up" data-aos-duration="1000"
+            aria-labelledby="contactHeading">
+            <div class="about-container about-section">
                 <p class="contact-us--heading">¿Tienes alguna idea de mejora?</p>
-                <h2>Contáctanos</h2>
+                <h2 id="contactHeading">Contáctanos</h2>
                 <form class="contact-us__form">
                     <div class="mb-3">
                         <label for="name" class="form-label">Nombre</label>
-                        <input type="text" class="form-control" id="name" placeholder="John Doe">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="María Pérez"
+                            required>
                     </div>
 
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" placeholder="ejemplo@gmail.com">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="ejemplo@gmail.com"
+                            required>
                     </div>
 
                     <div class="mb-3">
                         <label for="message" class="form-label">Mensaje</label>
-                        <textarea class="form-control" id="message" rows="3"
-                            placeholder="Escribe tu mensaje aquí"></textarea>
+                        <textarea class="form-control" id="message" name="message" rows="3"
+                            placeholder="Escribe tu mensaje aquí" required></textarea>
                     </div>
                     <button type="submit" class="btn-solid theme-primary">Enviar</button>
                 </form>
-            </section>
+            </div>
         </section>
     </main>
 
     <footer>
-        <nav>
+        <nav aria-label="Enlaces legales e institucionales">
             <ul class="footer_links-list">
                 <li><a href="#">Términos y condiciones</a></li>
                 <li><a href="#">Trabaja con nosotros</a></li>
             </ul>
         </nav>
-        <p class="footer__copyright">Kinoura &copy Perú 2026. Todos los derechos reservados.</p>
+        <p class="footer__copyright">Kinoura &copy; Perú 2026. Todos los derechos reservados.</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
 
 </html>

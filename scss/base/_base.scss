@@ -34,6 +34,11 @@ h6 {
     font-weight: revert;
 }
 
+
+.homeMoviesHeading {
+    font-size: 2rem;
+}
+
 /*      TWO-COLUMN LAYOUT       */
 .container {
     @include flex(column);
@@ -146,18 +151,19 @@ h6 {
 .sort-by {
     margin-top: $spacing-md;
 
-    p {
+    legend {
+        font-size: 1.125rem;
         margin-bottom: 0;
         display: inline-block;
         font-weight: $font-semibold;
     }
 
     &--options {
-        form {
-            @include flex($gap: $spacing-md);
+        fieldset {
+            @include flex($direction: row, $wrap: wrap, $justify: flex-start, $gap: $spacing-md);
 
             label {
-                @include flex($gap: $spacing-xs);
+                @include flex($direction: row, $gap: $spacing-xs);
             }
         }
     }
@@ -194,12 +200,13 @@ form {
     }
 
     &__slogan {
+        display: inline-block;
         position: relative;
         top: 1rem;
         left: 1rem;
         @include type(1.5rem, $font-semibold);
 
-        b {
+        strong {
             color: $color-accent;
         }
     }
@@ -397,6 +404,11 @@ textarea {
             margin-left: $spacing-sm;
         }
 
+        .filters-form {
+            display: flex;
+            flex-direction: column;
+        }
+
         details {
             user-select: none;
             @include border(bottom);
@@ -434,139 +446,143 @@ textarea {
 
         &--options {
             @include flex($justify: end);
+
+            fieldset {
+                @include flex($direction: row, $wrap: wrap, $justify: flex-end, $gap: $spacing-md);
+            }
+        }
+
+        .heading--promotions {
+            padding-bottom: $spacing-md;
+        }
+
+        .content--promotions {
+            gap: $spacing-xxl $spacing-lg;
         }
     }
 
-    .heading--promotions {
-        padding-bottom: $spacing-md;
-    }
-
-    .content--promotions {
-        gap: $spacing-xxl $spacing-lg;
-    }
-}
-
-/* ------------ #Media: Desktop ------------ */
-@media (min-width: $breakpoint-desktop) {
-    .main-navbar {
-        @include border(bottom);
-    }
-
-    .carousel {
-        width: min(90%, 1120px);
-        height: 450px;
-        margin: 2rem auto;
-        @include border($color: $color-highlight);
-        border-radius: $radius-lg;
-        overflow: hidden;
-
-        &-inner,
-        &-item {
-            height: 100%;
+    /* ------------ #Media: Desktop ------------ */
+    @media (min-width: $breakpoint-desktop) {
+        .main-navbar {
+            @include border(bottom);
         }
 
-        &-item {
+        .carousel {
+            width: min(90%, 1120px);
+            height: 450px;
+            margin: 2rem auto;
+            @include border($color: $color-highlight);
+            border-radius: $radius-lg;
+            overflow: hidden;
+
+            &-inner,
+            &-item {
+                height: 100%;
+            }
+
+            &-item {
+                img {
+                    @include media-cover;
+                    border: none;
+                    border-radius: 0;
+                }
+            }
+        }
+
+        .home-movies-container {
+            width: 960px;
+            margin: auto;
+        }
+
+        .movies-preview {
+            display: grid;
+            height: 678px;
+            list-style: none;
+            gap: $spacing-lg;
+            padding: 0;
+            margin: 0;
+            margin-top: $spacing-lg;
+            grid-template-columns: 6fr 3fr 2fr 2fr;
+            grid-template-rows: repeat(6, 1fr);
+            grid-template-areas:
+                "xl m1 l  l"
+                "xl m1 l  l"
+                "xl m1 l  l"
+                "xl m2 l  l"
+                "xl m2 s1 s2"
+                "xl m2 s1 s2";
+
+            li {
+                min-width: 0;
+                min-height: 0;
+
+                &:nth-child(1) {
+                    grid-area: xl;
+                }
+
+                &:nth-child(2) {
+                    grid-area: m1;
+                }
+
+                &:nth-child(3) {
+                    grid-area: m2;
+                }
+
+                &:nth-child(4) {
+                    grid-area: l;
+                }
+
+                &:nth-child(5) {
+                    grid-area: s1;
+                }
+
+                &:nth-child(6) {
+                    grid-area: s2;
+                }
+            }
+
             img {
-                @include media-cover;
-                border: none;
-                border-radius: 0;
+                @include media-cover($display: block);
+            }
+
+            perspective: 800px;
+
+            &__card {
+                img {
+                    border-radius: 0;
+                }
+
+                transition: transform 0.3s ease,
+                box-shadow 0.2s ease;
+
+                &:hover {
+                    transform: scale(1.05);
+                    box-shadow: 0 0 5px 2px $color-highlight;
+                }
             }
         }
     }
 
-    .home-movies-container {
-        width: 960px;
+    .about-container {
+        max-width: min(80%, 1200px);
         margin: auto;
+        margin-top: $spacing-xxl;
     }
 
-    .movies-preview {
-        display: grid;
-        height: 678px;
-        list-style: none;
-        gap: $spacing-lg;
-        padding: 0;
-        margin: 0;
-        margin-top: $spacing-lg;
-        grid-template-columns: 6fr 3fr 2fr 2fr;
-        grid-template-rows: repeat(6, 1fr);
-        grid-template-areas:
-            "xl m1 l  l"
-            "xl m1 l  l"
-            "xl m1 l  l"
-            "xl m2 l  l"
-            "xl m2 s1 s2"
-            "xl m2 s1 s2";
+    .wide-banner {
+        height: 95vh;
+        background-size: cover;
+        background-position: center;
 
-        li {
-            min-width: 0;
-            min-height: 0;
-
-            &:nth-child(1) {
-                grid-area: xl;
-            }
-
-            &:nth-child(2) {
-                grid-area: m1;
-            }
-
-            &:nth-child(3) {
-                grid-area: m2;
-            }
-
-            &:nth-child(4) {
-                grid-area: l;
-            }
-
-            &:nth-child(5) {
-                grid-area: s1;
-            }
-
-            &:nth-child(6) {
-                grid-area: s2;
-            }
+        &__slogan {
+            @include type(2.5rem);
         }
+    }
 
+    .about-section__content {
         img {
-            @include media-cover($display: block);
+            aspect-ratio: 3 / 2;
+            object-position: top center;
         }
-
-        perspective: 800px;
-
-        &__card {
-            img {
-                border-radius: 0;
-            }
-
-            transition: transform 0.3s ease,
-            box-shadow 0.2s ease;
-
-            &:hover {
-                transform: scale(1.05);
-                box-shadow: 0 0 5px 2px $color-highlight;
-            }
-        }
-    }
-}
-
-.about-container {
-    max-width: min(80%, 1200px);
-    margin: auto;
-    margin-top: $spacing-xxl;
-}
-
-.wide-banner {
-    height: 95vh;
-    background-size: cover;
-    background-position: center;
-
-    &__slogan {
-        @include type(2.5rem);
-    }
-}
-
-.about-section__content {
-    img {
-        aspect-ratio: 3 / 2;
-        object-position: top center;
     }
 }
