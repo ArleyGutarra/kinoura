@@ -57,16 +57,17 @@ Comportamiento responsive destacado:
 
 ## 3. Stack tecnológico
 
-| Capa                 | Tecnología                        | Uso                                                                                      |
-| -------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
-| Estructura           | HTML5                             | Lenguaje de marcado de las cinco páginas, con atributos semánticos y de accesibilidad.   |
-| Estilos              | **Sass / SCSS** → CSS             | Código fuente en `scss/`, salida compilada en `css/styles.css` (+ `css/styles.css.map`).   |
-| UI base              | Bootstrap 5.3.3 (CDN de jsDelivr) | Navbar, *offcanvas*, carrusel, grillas utilitarias, formularios y clases de espaciado.   |
-| Tipografía e iconos  | Google Fonts                      | Montserrat (variable 100–900) y Material Symbols Outlined.                               |
-| Comportamiento       | Bootstrap Bundle JS (CDN)         | Habilita el carrusel automático y el menú lateral sin JavaScript propio.                 |
-| Control de versiones | Git / GitHub                      | Repositorio y publicación mediante GitHub Pages.                                         |
+| Capa                 | Tecnología                         | Uso                                                                                                                       |
+| -------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Estructura           | HTML5                              | Lenguaje de marcado de las cinco páginas, con atributos semánticos y de accesibilidad.                                    |
+| Estilos              | **Sass / SCSS** → CSS              | Código fuente en `scss/`, salida compilada en `css/styles.css` (+ `css/styles.css.map`), incluyendo transiciones nativas. |
+| UI base              | Bootstrap 5.3.3 (CDN de jsDelivr)  | Navbar, *offcanvas*, carrusel, grillas utilitarias, formularios y clases de espaciado.                                    |
+| Animaciones          | AOS & Animate.css (CDN)            | Efectos de aparición al hacer *scroll* (AOS) y animaciones de entrada para encabezados (Animate.css).                     |
+| Tipografía e iconos  | Google Fonts                       | Montserrat (variable 100–900) y Material Symbols Outlined.                                                                |
+| Comportamiento       | Bootstrap Bundle JS & AOS JS (CDN) | Habilita el carrusel automático, el menú lateral e inicializa las animaciones por *scroll*.                               |
+| Control de versiones | Git / GitHub                       | Repositorio y publicación mediante GitHub Pages.                                                                          |
 
-> El sitio **no requiere instalar dependencias npm** para verse: Bootstrap, los fonts y su JavaScript se cargan desde CDN. Sass solo es necesario si vas a modificar los estilos.
+> El sitio **no requiere instalar dependencias npm** para verse: Bootstrap, las librerías de animación, los fonts y sus scripts se cargan desde CDN. Sass solo es necesario si vas a modificar los estilos.
 
 ---
 
@@ -140,13 +141,13 @@ De ahí se genera `css/styles.css`, que es el único archivo enlazado por los HT
 
 ### 5.2 Capas
 
-| Capa          | Responsabilidad                                                                                                                                                                                                                                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Capa          | Responsabilidad                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `utilities/`  | Tokens y abstracciones compartidas. `_variables.scss` define `$color-background`, `$color-surface`, `$color-divider`, `$color-primary`, `$color-accent`, `$color-highlight`, `$color-font`, `$font-primary`, `$breakpoint-tablet`, `$breakpoint-desktop` y `$overlay-gradient`. `_mixins.scss` agrupa `flex`, `media-cover`, `border` y `type`; `_extends.scss` define los placeholders `%list-reset` y `%divider-bottom`. Se consumen con `@use '../utilities/variables' as *;`, `@use '../utilities/mixins' as *;` y `@use '../utilities/extends' as *;`. |
-| `base/`       | Reset global (`*`, `body`, encabezados), carga de fuentes e iconos, espaciados, radios y pesos de fuente, además de las secciones de inicio, cines y nosotros con sus *media queries*.                                                                                                                                |
-| `layout/`     | Estructura «de armazón»: navegación (incluida la personalización de variables de Bootstrap `--bs-offcanvas-*`), pie de página y el archivo vacío de header.                                                                                                                                                           |
-| `components/` | Piezas reutilizables con modificadores BEM: `.btn-solid`, `.my-card`, `.card--cinema`, `.card--movie`, `.card--promotion`, `.card--team`, etc.                                                                                                                                                                        |
-| `pages/`      | Espacio previsto en `main.scss` para reglas exclusivas de una página; hoy no hay archivos aquí.                                                                                                                                                                                                                       |
+| `base/`       | Reset global (`*`, `body`, encabezados), carga de fuentes e iconos, espaciados, radios y pesos de fuente, además de las secciones de inicio, cines y nosotros con sus *media queries*.                                                                                                                                                                                                                                                                                                                                                                      |
+| `layout/`     | Estructura «de armazón»: navegación (incluida la personalización de variables de Bootstrap `--bs-offcanvas-*`), pie de página y el archivo vacío de header.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `components/` | Piezas reutilizables con modificadores BEM: `.btn-solid`, `.my-card`, `.card--cinema`, `.card--movie`, `.card--promotion`, `.card--team`, etc.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `pages/`      | Espacio previsto en `main.scss` para reglas exclusivas de una página; hoy no hay archivos aquí.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ### 5.3 Técnicas aplicadas
 
@@ -200,18 +201,31 @@ Ejemplos tomados del proyecto:
 }
 ```
 
-| Utilidad          | Tipo        | Uso principal                                                                 |
-| ----------------- | ----------- | ----------------------------------------------------------------------------- |
-| `flex()`          | mixin       | Contenedores, tarjetas, tabs, sidebar y alineaciones de formularios.          |
-| `media-cover()`   | mixin       | Carrusel, pósters, imágenes de tarjetas y secciones de «Nosotros».            |
-| `border()`        | mixin       | Encabezados, sidebar, tabs, tarjetas y carrusel.                              |
-| `type()`          | mixin       | Títulos de tarjetas, eslóganes, tabs y textos de películas.                   |
-| `%list-reset`     | placeholder | Lista de enlaces del footer.                                                   |
-| `%divider-bottom` | placeholder | Cabecera del menú *offcanvas* de navegación.                                  |
+| Utilidad          | Tipo        | Uso principal                                                        |
+| ----------------- | ----------- | -------------------------------------------------------------------- |
+| `flex()`          | mixin       | Contenedores, tarjetas, tabs, sidebar y alineaciones de formularios. |
+| `media-cover()`   | mixin       | Carrusel, pósters, imágenes de tarjetas y secciones de «Nosotros».   |
+| `border()`        | mixin       | Encabezados, sidebar, tabs, tarjetas y carrusel.                     |
+| `type()`          | mixin       | Títulos de tarjetas, eslóganes, tabs y textos de películas.          |
+| `%list-reset`     | placeholder | Lista de enlaces del footer.                                         |
+| `%divider-bottom` | placeholder | Cabecera del menú *offcanvas* de navegación.                         |
 
 ---
 
-## 6. Cómo ejecutar el proyecto
+## 6. Animaciones
+
+Para mejorar la interactividad y el dinamismo visual del sitio, se combinaron **transiciones nativas en CSS/SCSS** con **librerías externas cargadas mediante CDN** (AOS y Animate.css):
+
+* **Transiciones nativas (SCSS):**
+  * **Interacción en botones y tarjetas:** Se configuraron transformaciones suaves en estado `:hover` para escalar ligeramente botones y tarjetas, aportando retroalimentación visual al pasar el cursor.
+  * **Tarjetas de *Nuestro Equipo*:** Se ajustó el tiempo y la curva de velocidad mediante `transition` en las tarjetas de la sección *Nosotros* para suavizar el cambio de color en `:hover`.
+* **AOS (*Animate On Scroll* — CDN):** Utilizada para revelar progresivamente las secciones y bloques de contenido de las páginas **Inicio (*Home*)** y **Nosotros** conforme entran en el área visible del navegador al desplazarse.
+* **Animate.css (CDN):** Aplicada mediante sus clases utilitarias (`fadeInUp`) en los encabezados principales (`<h1>`) de las páginas **Películas**, **Cines** y **Promociones** para darles una entrada sutil al cargar cada vista.
+  
+
+---
+
+## 7. Cómo ejecutar el proyecto
 
 ### Requisitos
 
@@ -250,7 +264,7 @@ Desde ahí puedes navegar a las cinco páginas usando el logo (volver al inicio)
 
 ---
 
-## 7. Compilación de los estilos
+## 8. Compilación de los estilos
 
 El CSS versionado ya está compilado, así que **no hace falta compilar para ver el sitio**. Si modificas SCSS, debes regenerar `css/styles.css`:
 
